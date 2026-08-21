@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: oklch(0.965 0.012 82);
+    --paper-deep: oklch(0.93 0.014 82);
+    --ink: oklch(0.235 0.022 35);
+    --ink-soft: oklch(0.42 0.025 40);
+    --wine: oklch(0.38 0.105 25);
+    --wine-deep: oklch(0.31 0.095 25);
+    --cream-card: oklch(0.985 0.008 85);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    text-wrap: pretty;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  ::selection {
+    background: var(--wine);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--wine);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+    body {
+      background: #fff;
+      color: #000;
+    }
+    a {
+      text-decoration: underline;
+    }
+    .print-break-avoid {
+      break-inside: avoid;
+    }
+  }
+}
+
+@layer components {
+  /* Paper grain — the handmade film over everything */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Hand-drawn underline accent */
+  .squiggle {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='12' viewBox='0 0 220 12'%3E%3Cpath d='M2 8 C 30 3, 55 10, 82 7 C 110 4, 135 10, 165 6 C 185 4, 205 8, 218 6' fill='none' stroke='%238a3348' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 0.32em;
+    padding-bottom: 0.18em;
+  }
+
+  /* Drop cap for long-form editorial */
+  .dropcap::first-letter {
+    font-family: var(--font-display), Georgia, serif;
+    float: left;
+    font-size: 3.6em;
+    line-height: 0.82;
+    padding-right: 0.14em;
+    padding-top: 0.04em;
+    color: var(--wine);
+    font-style: italic;
+  }
+
+  /* Numbered index chip, mono, wide tracking */
+  .index-chip {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--wine);
+  }
+
+  /* Ink spatter sigil as watermark */
+  .sigil-watermark {
+    color: var(--wine);
+    opacity: 0.9;
+  }
+}
+
+@layer utilities {
+  /* Fluid type — Utopia-style steps */
+  .text-step-0 {
+    font-size: clamp(1rem, 1rem + 0.12vw, 1.0625rem);
+  }
+  .text-step-1 {
+    font-size: clamp(1.25rem, 1.2rem + 0.35vw, 1.5rem);
+  }
+  .text-step-2 {
+    font-size: clamp(1.6rem, 1.45rem + 0.9vw, 2.25rem);
+  }
+  .text-step-3 {
+    font-size: clamp(2.1rem, 1.8rem + 1.6vw, 3.4rem);
+  }
+  .text-step-4 {
+    font-size: clamp(2.7rem, 2.2rem + 2.4vw, 4.6rem);
+  }
+
+  .hanging-punct {
+    text-indent: -0.4em;
+  }
+
+  .lift-hover {
+    transition:
+      transform 700ms cubic-bezier(0.25, 1, 0.5, 1),
+      box-shadow 700ms cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .lift-hover:hover {
+    transform: translateY(-4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lift-hover:hover {
+      transform: none;
+    }
+  }
+}
+
+/* Container query for the wizard steps */
+@container style(--wizard: true) {
+  .wizard-panel {
+    border-radius: 40px 0px 40px 0px;
+  }
+}
