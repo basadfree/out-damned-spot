@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import "@/app/globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE_URL, SITE_NAME, SITE_TAGLINE } from "@/lib/utils";
